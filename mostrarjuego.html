@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevelopCritic — Títulos</title>
+    <style>
+        body {
+            background-color: rgb(182, 185, 188);
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .grid-juegos {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 20px;
+            padding: 20px 0;
+        }
+
+        .tarjeta-vertical {
+            flex: 0 0 260px;
+            width: 260px;
+            min-height: 430px;
+            background-color: white;
+            border: 1px solid #d0d7de;
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .tarjeta-vertical:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
+        }
+
+        .tarjeta-vertical img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .tarjeta-vertical h3 {
+            margin: 12px 0 6px;
+            font-size: 1.15rem;
+        }
+
+        .tarjeta-vertical .meta {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-vertical .reseña {
+            font-size: 0.92rem;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .tarjeta-vertical .calificacion {
+            margin-top: 12px;
+            font-weight: bold;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <a href="Menu micrositio.html">
+        <img src="logodevelop,png.png" alt="Logo DevelopCritic" style="width: 180px;">
+    </a>
+
+    <h2>Principales títulos disponibles:</h2>
+
+    <main id="contenedor-juegos" class="grid-juegos"></main>
+
+    <script>
+        const juegos = [
+            {
+                titulo: "GTA VI",
+                genero: "Accion-Aventura / Mundo Abierto",
+                plataforma: "PC / Xbox Series / PS5",
+                calificacion: "9.7 / 10",
+                imagen: "gta6img.jpg",
+                reseña: "Mundo abierto gigante en Leonida y Vice City, con muchísimas actividades por hacer y gran detalle.",
+                url: "gta6.html"
+            },
+            {
+                titulo: "Minecraft",
+                genero: "Mundo abierto de Construccion / Accion",
+                plataforma: "PC / Consolas / Móviles",
+                calificacion: "9.8 / 10",
+                imagen: "mineimg.jpg",
+                reseña: "Libertad total para construir, explorar y sobrevivir en mundos generados por bloques, solo o acompañado.",
+                url: "minecraft.html"
+            },
+            {
+                titulo: "Fortnite",
+                genero: "Battle Royale / Shooter",
+                plataforma: "PC / Consolas / Móviles",
+                calificacion: "9.2 / 10",
+                imagen: "fortimg.jpg",
+                reseña: "Partidas dinámicas, construcción y cambios constantes de temporada y mapa que mantienen el ritmo activo.",
+                url: "fortnite.html"
+            },
+            {
+                titulo: "Zelda: Ocarina of Time Remake",
+                genero: "Acción-Aventura",
+                plataforma: "Nintendo Switch 2",
+                calificacion: "9.8 / 10",
+                imagen: "zeldaimg.jpg",
+                reseña: "El clásico de Hyrule regresa en Switch 2 con gráficos renovados, cámara libre, música orquestada y controles modernizados.",
+                url: "zelda.html"
+            }
+        ];
+
+        const contenedor = document.getElementById("contenedor-juegos");
+
+        function renderizarJuegos(lista) {
+            contenedor.innerHTML = "";
+
+            lista.forEach((juego) => {
+                const card = document.createElement("article");
+                card.className = "tarjeta-vertical";
+
+                card.innerHTML = `
+                    <img src="${juego.imagen}" alt="Portada de ${juego.titulo}">
+                    <div>
+                        <h3>${juego.titulo}</h3>
+                        <p class="meta">${juego.genero} · ${juego.plataforma}</p>
+                        <p class="reseña">${juego.reseña}</p>
+                    </div>
+                    <p class="calificacion">⭐ ${juego.calificacion}</p>
+                `;
+
+                if (juego.url) {
+                    card.addEventListener("click", () => {
+                        window.location.href = juego.url;
+                    });
+                }
+
+                contenedor.appendChild(card);
+            });
+        }
+
+        renderizarJuegos(juegos);
+    </script>
+</body>
+</html>
